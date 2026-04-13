@@ -1,19 +1,48 @@
-import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
-export default function Page() {
+export const dynamic = "force-dynamic"
+
+const STATE_CODES = ["mp", "up", "rj", "cg"] as const
+
+export default async function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
+    <main
+      style={{ minHeight: "100vh", padding: "24px", background: "#fafafa" }}
+    >
+      <div style={{ maxWidth: "720px", margin: "0 auto" }}>
+        <h1 style={{ margin: 0, fontSize: "28px", fontWeight: 800 }}>
+          MLA Report Card
+        </h1>
+        <p style={{ color: "#4b5563", lineHeight: 1.6 }}>
+          Select a state code below.
+        </p>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "12px",
+            marginTop: "20px",
+          }}
+        >
+          {STATE_CODES.map((stateCode) => (
+            <Link
+              key={stateCode}
+              href={`/mla-report-card/${stateCode}`}
+              style={{
+                borderRadius: "999px",
+                border: "1px solid #d1d5db",
+                padding: "12px 16px",
+                background: "#fff",
+                color: "#111827",
+                fontWeight: 700,
+                textDecoration: "none",
+              }}
+            >
+              {stateCode.toUpperCase()}
+            </Link>
+          ))}
         </div>
       </div>
-    </div>
+    </main>
   )
 }
